@@ -1443,14 +1443,12 @@
             ]
         },
         "post_delay": 1000,
+        // 未确认领奖就超时应直接失败，战后筛选的容错流程会将本轮计为成功。
         "next": [
             "AutoEssenceLowSp",
             "EssenceFilterAfterBattleStart",
             // 战后筛选未开启（随机、地区模式）时直接离开战利品界面
             "EssenceFilterAfterBattleExit"
-        ],
-        "on_error": [
-            "EssenceFilterAfterBattleFailed"
         ],
         "focus": {
             "Node.Action.Starting": "$task.AutoEssence.focus.confirm_obtain"
@@ -1566,13 +1564,11 @@
             ]
         },
         "post_delay": 1000,
+        // 回退单倍后仍需确认领奖，超时处理与 AutoEssenceConfirmObtain 一致。
         "next": [
             "AutoEssenceLowSpFallbackLowSp",
             "EssenceFilterAfterBattleStart",
             "EssenceFilterAfterBattleExit"
-        ],
-        "on_error": [
-            "EssenceFilterAfterBattleFailed"
         ]
     },
     "AutoEssenceLowSpFallbackLowSp": {
